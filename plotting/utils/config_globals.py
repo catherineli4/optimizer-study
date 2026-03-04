@@ -1,10 +1,10 @@
-SIZE = [60, 150]
-CPT_DATASET = ["starcoder", "musicpile", "tulu", "gsm8k", "siqa", 'stackmathqa'] #"alpaca", 'open-platypus', , 'helpsteer'
+SIZE = [20]
+CPT_DATASET = ["starcoder", "musicpile", "tulu", "alpaca", "gsm8k", "siqa"]
 OPTIM = ['adamw', 'sam']
 RHO = [5e-2]
 VERBOSE = False
 
-RESULTS_DIR = "/home/iwatts/catastrophic-forgetting/results/"
+RESULTS_DIR = "/home/catheri4/catastrophic-forgetting/results/"
 
 ANNEAL_CONFIG = {
     "anneal_optim": ["adamw", "sam"],

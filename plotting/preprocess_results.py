@@ -49,8 +49,20 @@ def main():
                 except Exception:
                     raise ValueError(f"Could not convert perturbation value: {pert_val_str!r}")
 
+        # Check for interpolation (has theta and __ in filename)
+        theta = None
+        theta_match = re.search(r'_theta_([0-9_]+)', fname)
+        if theta_match and '__' in fname:
+            theta_str = theta_match.group(1).replace('_', '.')
+            try:
+                theta = float(theta_str)
+            except Exception:
+                raise ValueError(f"Could not convert theta value: {theta_str!r}")
+        
         is_cpt = 'CPT' in fname
-        if perturbation is not None:
+        if theta is not None:
+            run_type = "interpolation"
+        elif perturbation is not None:
             run_type = "perturbed"
         elif is_cpt:
             run_type = "cpt"
@@ -270,13 +282,15 @@ def main():
             run_info["dclm_train"] = data.get(TASKNAME_MAP["dclm_train"], None)
         if perturbation is not None:
             run_info["perturbation"] = perturbation
+        if theta is not None:
+            run_info["theta"] = theta
         if run_info["run_type"] == "quant":
             run_info["quant_bit"] = quant_bit
         if base_optimizer is not None:
             run_info["base_optimizer"] = base_optimizer
         if rho_val is not None:
             run_info["rho"] = rho_val
-        if is_cpt:
+        if is_cpt or run_info["run_type"] == "interpolation":
             run_info["cpt_lr"] = cpt_lr
             run_info["cpt_wd"] = cpt_wd
             run_info["cpt_dataset"] = cpt_dataset

@@ -8,6 +8,7 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=64G
 #SBATCH --gres=gpu:1 
+#SBATCH --partition=general
 #SBATCH --requeue
 #SBATCH --partition=preempt
 
@@ -27,6 +28,7 @@ OPTIM="adamw"
 PT_LR="3e-4"
 MODEL_SIZE=60
 
+# Loop over sigmas and model paths
 
 # Loop over sigmas and run the script
 # for pt_token in "${PT_TOKEN[@]}"; do

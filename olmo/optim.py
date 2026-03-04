@@ -1106,7 +1106,7 @@ class MuonxAdamW(Optimizer):
         muon_ns_coefficients: Tuple[float, float, float] = (3.4445, -4.775, 2.0315),
         muon_eps: float = 1e-7,
         muon_ns_steps: int = 5,
-        muon_adjust_lr_fn: Optional[str] = None,
+        muon_adjust_lr_fn: Optional[str] = "match_rms_adamw",
         adamw_betas: Tuple[float, float] = (0.9, 0.95),
         adamw_eps: float = 1e-8,
         weight_decay: float = 0.0,
